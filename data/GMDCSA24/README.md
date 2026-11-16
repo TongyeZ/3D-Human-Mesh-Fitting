@@ -1,8 +1,8 @@
-# GMDCSA-24
+# GMDCSA24 - Human Fall Detection in Videos
 
 **Dataset ID:** `GMDCSA24`
 
-**Source location:** `DATASET_ROOT/GMDCSA24` (`DATASET_ROOT` is your configured download directory).
+**Source location:** `DATASET_ROOT/GMDCSA24 - Human Fall Detection in Videos` (`DATASET_ROOT` is your configured download directory).
 
 **Pipeline:** Anny-Fit / Multi-HMR + Anny; DECA face-crop candidate only.
 
@@ -23,10 +23,12 @@ The tracked inventory and splits are prepared. The 1,365 extracted frames remain
 
 ## Provenance and labels
 
-Clip-level ADL/Fall descriptions; no independent 2D/3D pose ground truth found.
+8 CSV files with clip-level ADL/Fall descriptions and metadata; no supplied 2D joints, 3D joints or mesh targets found.
 
 Four actor-disjoint folds; 2 development / 1 validation / 1 test actor.
 
 Every frame, face crop and model result must retain `dataset_id=GMDCSA24`, source clip, source frame/timestamp and, when available, actor and camera IDs. Derived crops inherit the source split. Folder naming is provenance labeling, not additional pose annotations.
 
-**Next step:** Review duplicate candidates; install assets and run a development sample.
+**Next step:** Review duplicate candidates; install assets and run a development sample
+
+See [the annotation audit](../../preparation/ANNOTATION_AUDIT.md) for evidence and limitations.

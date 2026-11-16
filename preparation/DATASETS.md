@@ -1,6 +1,6 @@
 # Dataset labels and intended use
 
-Updated 15 November 2026. This registry labels datasets, not model weights. Source videos and existing split files have not been renamed or modified. Dataset labels below are planning metadata, not new ground-truth annotations.
+Updated 15 November 2026. This registry labels datasets, not model weights. Source folders and matching archives now have descriptive names; video filenames and split assignments are unchanged. Dataset labels below are planning metadata, not new ground-truth annotations.
 
 ## Local datasets
 
@@ -8,11 +8,11 @@ Updated 15 November 2026. This registry labels datasets, not model weights. Sour
 |---|---|---|---|
 | GMDCSA24 | Anny-Fit / Multi-HMR + Anny; DECA face-crop candidate only | Primary pretrained inference and fitting pilot; no network training. 160 clips / 1365 sampled frames prepared; four actors. | Four actor-disjoint folds; 2 development / 1 validation / 1 test actor |
 | MCFD | FLEX candidate | Proposed pretrained motion inference; not a supervised training set. 24 recordings / 8 camera videos each; inputs not prepared. | Not created; group all views and frames of each recording; verify actor IDs before actor splits |
-| CAUCAFall | Unassigned pending suitability audit | Downloaded reserve dataset; no training/validation/test role assigned. Local directory present; contents not fully audited. | Not created / not verified |
-| EDF | Unassigned pending suitability audit | Downloaded reserve dataset; no training/validation/test role assigned. Local directory present; contents not fully audited. | Not created / not verified |
-| OCCU | Unassigned pending suitability audit | Downloaded reserve dataset; no training/validation/test role assigned. Local directory present; contents not fully audited. | Not created / not verified |
-| WU-SAHZU-EMU | Unassigned pending suitability audit | Downloaded reserve dataset; no training/validation/test role assigned. Local directory present; contents not fully audited. | Not created / not verified |
-| UBFC_FallDataset | Unassigned pending suitability audit | Downloaded reserve dataset; no training/validation/test role assigned. Archive only; not extracted. | Not created / not verified |
+| CAUCAFall | Unassigned pending suitability audit | Downloaded reserve dataset; no training/validation/test role assigned. Annotation files audited; model inputs not prepared. | Not created / not verified |
+| EDF | Unassigned pending suitability audit | Downloaded reserve dataset; no training/validation/test role assigned. Annotation files audited; model inputs not prepared. | Not created / not verified |
+| OCCU | Unassigned pending suitability audit | Downloaded reserve dataset; no training/validation/test role assigned. Annotation files audited; model inputs not prepared. | Not created / not verified |
+| WU-SAHZU-EMU | Unassigned pending suitability audit | Downloaded reserve dataset; no training/validation/test role assigned. Annotation files audited; model inputs not prepared. | Not created / not verified |
+| UBFC_FallDataset | Unassigned pending suitability audit | Downloaded reserve dataset; no training/validation/test role assigned. Archive annotations audited; not extracted. | Not created / not verified |
 
 ## GMDCSA24 split labels
 
@@ -51,3 +51,7 @@ See `DATASET_REGISTRY.csv` for exact source locations, annotation status and nex
 ## Repository data locations
 
 See [data/README.md](../data/README.md). Each local dataset has a named `data/<dataset_id>/` folder. GMDCSA metadata and splits are under `data/GMDCSA24/`; extracted images should be stored under `data/GMDCSA24/frames/<version>/images/`. Other dataset folders contain preparation notes only. Raw images, videos and crops are not uploaded.
+
+## Annotation audit and Finder names
+
+See [ANNOTATION_AUDIT.md](ANNOTATION_AUDIT.md) for local label coverage, missing training targets, and the old-to-new folder map. Stable dataset IDs above are retained for code and splits.

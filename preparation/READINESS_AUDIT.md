@@ -19,7 +19,7 @@ The prior Mac-port proposal was not implemented. The existing project still uses
 - All 11 local preparation tests passed again. These do not validate the neural models or CUDA runtime.
 - Eight development images and Anny-Fit configuration are prepared; no fitted meshes or trained checkpoints exist in the inspected project.
 - MCFD is already downloaded: 24 recording folders, each with eight camera AVI files (192 videos). Only video files were found in that folder. It is a candidate for FLEX inference, not a prepared training set. A metadata check on the first recording found differing frame counts across cameras; synchronization cannot be assumed from matching filenames/frame indices.
-- Other local datasets include CAUCAFall, EDF, OCCU and WU-SAHZU-EMU, plus a UBFC archive. They were inventoried by location, not fully audited for training suitability.
+- Other local datasets include CAUCAFall, EDF, OCCU and WU-SAHZU-EMU, plus a UBFC archive. Their local annotation files have now been inspected; see [ANNOTATION_AUDIT.md](ANNOTATION_AUDIT.md) for coverage and limitations. None is directly ready for the three proposed model-training pipelines.
 
 ## Anny / Multi-HMR / Anny-Fit
 

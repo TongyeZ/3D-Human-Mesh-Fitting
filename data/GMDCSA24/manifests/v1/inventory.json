@@ -11,7 +11,7 @@
     "s4/Fall": 17
   },
   "clips": 160,
-  "dataset_root": "DATASET_ROOT/GMDCSA24",
+  "dataset_root": "DATASET_ROOT/GMDCSA24 - Human Fall Detection in Videos",
   "metadata_sources": [
     {
       "path": "Subject 1/ADL.csv",

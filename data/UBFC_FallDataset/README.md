@@ -1,8 +1,8 @@
-# UBFC_FallDataset (local name)
+# UBFC - Le2i Fall Detection Dataset
 
 **Dataset ID:** `UBFC_FallDataset`
 
-**Source location:** `DATASET_ROOT/UBFC_FallDataset.zip` (`DATASET_ROOT` is your configured download directory).
+**Source location:** `DATASET_ROOT/UBFC - Le2i Fall Detection Dataset.zip` (`DATASET_ROOT` is your configured download directory).
 
 **Pipeline:** Unassigned pending suitability audit.
 
@@ -20,14 +20,16 @@ UBFC_FallDataset/
   runs/<run-id>/              # future pipeline outputs
 ```
 
-These are folder conventions, not generated data. Only this README has been added here. Original downloaded source files have not been moved. This dataset does not yet have prepared image folders or approved train/validation/test splits in this project.
+These are folder conventions, not generated data. Only this README has been added here. The source ZIP now has a descriptive Finder name; its archived filenames are unchanged. This dataset does not yet have prepared image folders or approved train/validation/test splits in this project.
 
 ## Provenance and labels
 
-Not audited.
+190 videos in 6 nested archives; 130 matching annotation files in Coffee_room_01/02 and Home_01/02, with fall intervals and per-frame box records. Lecture_room (27 videos) and Office (33) have no annotations in this download.
 
 Not created / not verified.
 
 Every frame, face crop and model result must retain `dataset_id=UBFC_FallDataset`, source clip, source frame/timestamp and, when available, actor and camera IDs. Derived crops inherit the source split. Folder naming is provenance labeling, not additional pose annotations.
 
-**Next step:** Audit modalities, actors, annotations and suitability before assigning a pipeline.
+**Next step:** Extract selected subsets; validate annotation headers and box coordinate conventions; obtain or create missing labels for 60 videos; establish subject/scene splits.
+
+See [the annotation audit](../../preparation/ANNOTATION_AUDIT.md) for evidence and limitations.

@@ -36,7 +36,7 @@ Open `3D Human Mesh Fitting.code-workspace` in this folder. The workspace select
 The observed source dataset is outside the project and remains unchanged:
 
 ```text
-DATASET_ROOT/GMDCSA24
+DATASET_ROOT/GMDCSA24 - Human Fall Detection in Videos
 ```
 
 ## Local environment
@@ -64,7 +64,7 @@ Output directories are immutable: commands refuse to overwrite them. The deliver
 them without replacing `v1`; choose another new suffix for subsequent runs:
 
 ```bash
-export GMDCSA_ROOT="$HOME/Desktop/Sentient Lab/monitoring_dataset/GMDCSA24"
+export GMDCSA_ROOT="$HOME/Desktop/Sentient Lab/monitoring_dataset/GMDCSA24 - Human Fall Detection in Videos"
 .venv/bin/python -m pilot.cli inspect --root "$GMDCSA_ROOT" --out data/GMDCSA24/manifests/v2
 .venv/bin/python -m pilot.cli split --clips data/GMDCSA24/manifests/v2/clips.jsonl --out data/GMDCSA24/splits/v2
 .venv/bin/python -m pilot.cli extract --root "$GMDCSA_ROOT" \
