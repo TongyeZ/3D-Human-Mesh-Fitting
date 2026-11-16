@@ -1,0 +1,79 @@
+[
+  {
+    "dataset_id": "GMDCSA24",
+    "dataset_name": "GMDCSA-24",
+    "local_path": "DATASET_ROOT/GMDCSA24",
+    "pipeline": "Anny-Fit / Multi-HMR + Anny; DECA face-crop candidate only",
+    "role": "Primary pretrained inference and fitting pilot; no network training",
+    "preparation": "160 clips / 1365 sampled frames prepared; four actors",
+    "split": "Four actor-disjoint folds; 2 development / 1 validation / 1 test actor",
+    "annotations": "Clip-level ADL/Fall descriptions; no independent 2D/3D pose ground truth found",
+    "next_step": "Review duplicate candidates; install assets and run a development sample"
+  },
+  {
+    "dataset_id": "MCFD",
+    "dataset_name": "MCFD (local folder name)",
+    "local_path": "DATASET_ROOT/MCFD",
+    "pipeline": "FLEX candidate",
+    "role": "Proposed pretrained motion inference; not a supervised training set",
+    "preparation": "24 recordings / 8 camera videos each; inputs not prepared",
+    "split": "Not created; group all views and frames of each recording; verify actor IDs before actor splits",
+    "annotations": "Only video files found in local folder; no 3D joint/rotation labels found",
+    "next_step": "Verify synchronization, extract 2D poses/confidences and implement input mapping"
+  },
+  {
+    "dataset_id": "CAUCAFall",
+    "dataset_name": "CAUCAFall (local name)",
+    "local_path": "DATASET_ROOT/CAUCAFall",
+    "pipeline": "Unassigned pending suitability audit",
+    "role": "Downloaded reserve dataset; no training/validation/test role assigned",
+    "preparation": "Local directory present; contents not fully audited",
+    "split": "Not created / not verified",
+    "annotations": "Not audited",
+    "next_step": "Audit modalities, actors, annotations and suitability before assigning a pipeline"
+  },
+  {
+    "dataset_id": "EDF",
+    "dataset_name": "EDF (local name)",
+    "local_path": "DATASET_ROOT/EDF",
+    "pipeline": "Unassigned pending suitability audit",
+    "role": "Downloaded reserve dataset; no training/validation/test role assigned",
+    "preparation": "Local directory present; contents not fully audited",
+    "split": "Not created / not verified",
+    "annotations": "Not audited",
+    "next_step": "Audit modalities, actors, annotations and suitability before assigning a pipeline"
+  },
+  {
+    "dataset_id": "OCCU",
+    "dataset_name": "OCCU (local name)",
+    "local_path": "DATASET_ROOT/OCCU",
+    "pipeline": "Unassigned pending suitability audit",
+    "role": "Downloaded reserve dataset; no training/validation/test role assigned",
+    "preparation": "Local directory present; contents not fully audited",
+    "split": "Not created / not verified",
+    "annotations": "Not audited",
+    "next_step": "Audit modalities, actors, annotations and suitability before assigning a pipeline"
+  },
+  {
+    "dataset_id": "WU-SAHZU-EMU",
+    "dataset_name": "WU-SAHZU-EMU (local name)",
+    "local_path": "DATASET_ROOT/WU-SAHZU-EMU",
+    "pipeline": "Unassigned pending suitability audit",
+    "role": "Downloaded reserve dataset; no training/validation/test role assigned",
+    "preparation": "Local directory present; contents not fully audited",
+    "split": "Not created / not verified",
+    "annotations": "Label.xlsx present; contents and label meaning not audited",
+    "next_step": "Audit modalities, actors, annotations and suitability before assigning a pipeline"
+  },
+  {
+    "dataset_id": "UBFC_FallDataset",
+    "dataset_name": "UBFC_FallDataset (local name)",
+    "local_path": "DATASET_ROOT/UBFC_FallDataset.zip",
+    "pipeline": "Unassigned pending suitability audit",
+    "role": "Downloaded reserve dataset; no training/validation/test role assigned",
+    "preparation": "Archive only; not extracted",
+    "split": "Not created / not verified",
+    "annotations": "Not audited",
+    "next_step": "Audit modalities, actors, annotations and suitability before assigning a pipeline"
+  }
+]

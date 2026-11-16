@@ -1,0 +1,15 @@
+{
+  "FLEX": {
+    "path": "PREPARATION_ROOT/source/FLEX",
+    "commit": "79d6d0a91941b76075d504043fc80646ac1f1878",
+    "weights_downloaded": false,
+    "gpu_runtime_tested": false,
+    "demo_video_lfs_payloads_downloaded": false
+  },
+  "DECA": {
+    "path": "PREPARATION_ROOT/source/DECA",
+    "commit": "a11554ae2a2b0f3998cf1fa94dd4db03babb34a2",
+    "weights_downloaded": false,
+    "gpu_runtime_tested": false
+  }
+}

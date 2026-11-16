@@ -1,0 +1,235 @@
+{
+  "cautions": [
+    "Actors 2 and 3 share a room; folds are actor-disjoint, not room-disjoint.",
+    "Session IDs unavailable. Actor grouping encloses all local sessions.",
+    "Re-encoded duplicates require content audit; byte hashes are not sufficient."
+  ],
+  "clips_manifest_sha256": "3888795ff2f9ec3bef1740b29589abb62fa50b2a9dedad63991ca5c770ddc847",
+  "counts": [
+    {
+      "actor": "s1",
+      "clips": 16,
+      "fold": 1,
+      "label": "ADL",
+      "split": "test"
+    },
+    {
+      "actor": "s1",
+      "clips": 16,
+      "fold": 1,
+      "label": "Fall",
+      "split": "test"
+    },
+    {
+      "actor": "s3",
+      "clips": 22,
+      "fold": 1,
+      "label": "ADL",
+      "split": "train"
+    },
+    {
+      "actor": "s3",
+      "clips": 21,
+      "fold": 1,
+      "label": "Fall",
+      "split": "train"
+    },
+    {
+      "actor": "s4",
+      "clips": 20,
+      "fold": 1,
+      "label": "ADL",
+      "split": "train"
+    },
+    {
+      "actor": "s4",
+      "clips": 17,
+      "fold": 1,
+      "label": "Fall",
+      "split": "train"
+    },
+    {
+      "actor": "s2",
+      "clips": 23,
+      "fold": 1,
+      "label": "ADL",
+      "split": "val"
+    },
+    {
+      "actor": "s2",
+      "clips": 25,
+      "fold": 1,
+      "label": "Fall",
+      "split": "val"
+    },
+    {
+      "actor": "s2",
+      "clips": 23,
+      "fold": 2,
+      "label": "ADL",
+      "split": "test"
+    },
+    {
+      "actor": "s2",
+      "clips": 25,
+      "fold": 2,
+      "label": "Fall",
+      "split": "test"
+    },
+    {
+      "actor": "s1",
+      "clips": 16,
+      "fold": 2,
+      "label": "ADL",
+      "split": "train"
+    },
+    {
+      "actor": "s1",
+      "clips": 16,
+      "fold": 2,
+      "label": "Fall",
+      "split": "train"
+    },
+    {
+      "actor": "s4",
+      "clips": 20,
+      "fold": 2,
+      "label": "ADL",
+      "split": "train"
+    },
+    {
+      "actor": "s4",
+      "clips": 17,
+      "fold": 2,
+      "label": "Fall",
+      "split": "train"
+    },
+    {
+      "actor": "s3",
+      "clips": 22,
+      "fold": 2,
+      "label": "ADL",
+      "split": "val"
+    },
+    {
+      "actor": "s3",
+      "clips": 21,
+      "fold": 2,
+      "label": "Fall",
+      "split": "val"
+    },
+    {
+      "actor": "s3",
+      "clips": 22,
+      "fold": 3,
+      "label": "ADL",
+      "split": "test"
+    },
+    {
+      "actor": "s3",
+      "clips": 21,
+      "fold": 3,
+      "label": "Fall",
+      "split": "test"
+    },
+    {
+      "actor": "s1",
+      "clips": 16,
+      "fold": 3,
+      "label": "ADL",
+      "split": "train"
+    },
+    {
+      "actor": "s1",
+      "clips": 16,
+      "fold": 3,
+      "label": "Fall",
+      "split": "train"
+    },
+    {
+      "actor": "s2",
+      "clips": 23,
+      "fold": 3,
+      "label": "ADL",
+      "split": "train"
+    },
+    {
+      "actor": "s2",
+      "clips": 25,
+      "fold": 3,
+      "label": "Fall",
+      "split": "train"
+    },
+    {
+      "actor": "s4",
+      "clips": 20,
+      "fold": 3,
+      "label": "ADL",
+      "split": "val"
+    },
+    {
+      "actor": "s4",
+      "clips": 17,
+      "fold": 3,
+      "label": "Fall",
+      "split": "val"
+    },
+    {
+      "actor": "s4",
+      "clips": 20,
+      "fold": 4,
+      "label": "ADL",
+      "split": "test"
+    },
+    {
+      "actor": "s4",
+      "clips": 17,
+      "fold": 4,
+      "label": "Fall",
+      "split": "test"
+    },
+    {
+      "actor": "s2",
+      "clips": 23,
+      "fold": 4,
+      "label": "ADL",
+      "split": "train"
+    },
+    {
+      "actor": "s2",
+      "clips": 25,
+      "fold": 4,
+      "label": "Fall",
+      "split": "train"
+    },
+    {
+      "actor": "s3",
+      "clips": 22,
+      "fold": 4,
+      "label": "ADL",
+      "split": "train"
+    },
+    {
+      "actor": "s3",
+      "clips": 21,
+      "fold": 4,
+      "label": "Fall",
+      "split": "train"
+    },
+    {
+      "actor": "s1",
+      "clips": 16,
+      "fold": 4,
+      "label": "ADL",
+      "split": "val"
+    },
+    {
+      "actor": "s1",
+      "clips": 16,
+      "fold": 4,
+      "label": "Fall",
+      "split": "val"
+    }
+  ],
+  "exact_leakage_checks": "passed"
+}
