@@ -7,7 +7,8 @@
 
 ## Code and setup
 
-- FLAME model implementation: `external/flame/` (the PyTorch implementation linked by the official FLAME site; ignored by Git). See [`external/flame/PROJECT_SETUP.md`](../../../external/flame/PROJECT_SETUP.md) for model access and setup.
+- **FLAME:** `external/flame/` contains the official-site-linked PyTorch implementation. See [`external/flame/PROJECT_SETUP.md`](../../../external/flame/PROJECT_SETUP.md) for model access and setup.
+- **FLAME texture fitting:** `external/FLAME_texture_fitting/` contains the photometric fitting repository. See [`PROJECT_SETUP.md`](../../../external/FLAME_texture_fitting/PROJECT_SETUP.md) for inputs and required assets.
 - Third-party DECA source: `external/DECA/` (ignored by Git). Install the pinned revision:
 
 ```bash
@@ -25,4 +26,4 @@ DECA needs usable face images/crops. GMDCSA24 is only a candidate source in `dat
 
 ## Status
 
-The FLAME PyTorch source is now downloaded under `external/flame/`. FLAME model files remain gated by registration/license acceptance; DECA source and some support files are staged separately under the local GPU preparation folder, and DECA pretrained weights are not installed. No DECA fitting or FLAME training has run. Training DECA is distinct from training the FLAME model and requires prepared face images, landmarks, masks, identity grouping and a training configuration.
+The FLAME PyTorch source and FLAME texture fitting source are downloaded under their labeled folders in `external/`. Licensed FLAME geometry and texture assets remain gated by registration/license acceptance. DECA source and some support files are staged separately under the local GPU preparation folder, and DECA pretrained weights are not installed. No DECA fitting or FLAME training has run. Training DECA is distinct from training the FLAME model and requires prepared face images, landmarks, masks, identity grouping and a training configuration.
