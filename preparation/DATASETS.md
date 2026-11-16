@@ -47,3 +47,7 @@ Sources: [Multi-HMR pretrained models](https://github.com/naver/multi-hmr#pre-tr
 For future runs, use `<dataset_id>/<pipeline>/<fold>/<partition>/<run_id>/`. Record source clip/frame identifiers in each result. For example: `GMDCSA24/anny-fit/fold01/test/run001/`. This is a convention, not a claim that these runs exist. No datasets should be pooled until their compatibility and split rules have been reviewed.
 
 See `DATASET_REGISTRY.csv` for exact source locations, annotation status and next steps. See `READINESS_AUDIT.md` for missing software/model assets.
+
+## Repository data locations
+
+See [data/README.md](../data/README.md). Each local dataset has a named `data/<dataset_id>/` folder. GMDCSA metadata and splits are under `data/GMDCSA24/`; extracted images should be stored under `data/GMDCSA24/frames/<version>/images/`. Other dataset folders contain preparation notes only. Raw images, videos and crops are not uploaded.

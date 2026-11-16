@@ -9,8 +9,8 @@ external/
 source/
 checkpoints/
 models/
-/data/frames/
-/data/runs/
+/data/*/frames/
+/data/*/runs/
 /work/
 *.mp4
 *.avi
@@ -28,3 +28,8 @@ models/
 *.pkl
 *.npz
 *.npy
+
+# Local images, crops and raw files are grouped by dataset.
+/data/*/images/
+/data/*/crops/
+/data/*/raw/

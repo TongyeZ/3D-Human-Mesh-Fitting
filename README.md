@@ -2,6 +2,7 @@
 
 Research preparation for Anny, FLEX and FLAME. The implemented pilot prepares GMDCSA-24 images for Anny-Fit with pretrained Multi-HMR initialization. FLEX and DECA are at source/download preparation stage. No neural-model training or mesh-fitting results are claimed.
 
+- [Data folders by source dataset](data/README.md)
 - [Dataset labels and roles](preparation/DATASETS.md)
 - [Dataset registry](preparation/DATASET_REGISTRY.csv)
 - [Readiness audit and download checklist](preparation/READINESS_AUDIT.md)
@@ -64,13 +65,13 @@ them without replacing `v1`; choose another new suffix for subsequent runs:
 
 ```bash
 export GMDCSA_ROOT="$HOME/Desktop/Sentient Lab/monitoring_dataset/GMDCSA24"
-.venv/bin/python -m pilot.cli inspect --root "$GMDCSA_ROOT" --out data/manifests/v2
-.venv/bin/python -m pilot.cli split --clips data/manifests/v2/clips.jsonl --out data/splits/v2
+.venv/bin/python -m pilot.cli inspect --root "$GMDCSA_ROOT" --out data/GMDCSA24/manifests/v2
+.venv/bin/python -m pilot.cli split --clips data/GMDCSA24/manifests/v2/clips.jsonl --out data/GMDCSA24/splits/v2
 .venv/bin/python -m pilot.cli extract --root "$GMDCSA_ROOT" \
-  --clips data/manifests/v2/clips.jsonl --splits data/splits/v2/splits.jsonl \
-  --out data/frames/v2 --hz 1
-.venv/bin/python -m pilot.cli validate --clips data/manifests/v2/clips.jsonl \
-  --splits data/splits/v2/splits.jsonl --frames data/frames/v2/frames.jsonl \
+  --clips data/GMDCSA24/manifests/v2/clips.jsonl --splits data/GMDCSA24/splits/v2/splits.jsonl \
+  --out data/GMDCSA24/frames/v2 --hz 1
+.venv/bin/python -m pilot.cli validate --clips data/GMDCSA24/manifests/v2/clips.jsonl \
+  --splits data/GMDCSA24/splits/v2/splits.jsonl --frames data/GMDCSA24/frames/v2/frames.jsonl \
   --out reports/validation-v2
 ```
 
@@ -97,10 +98,10 @@ missing components without loading body assets. To prepare eight training exampl
 
 ```bash
 .venv/bin/python -m pilot.cli doctor --repo external/anny-fit
-.venv/bin/python -m pilot.cli prepare --frames data/frames/v1/frames.jsonl \
-  --splits data/splits/v1/splits.jsonl --repo external/anny-fit \
-  --out data/runs/train-preview-2 --fold 1 --partition train --limit 8
-.venv/bin/python -m pilot.cli contact-sheet --run data/runs/train-preview-2 \
+.venv/bin/python -m pilot.cli prepare --frames data/GMDCSA24/frames/v1/frames.jsonl \
+  --splits data/GMDCSA24/splits/v1/splits.jsonl --repo external/anny-fit \
+  --out data/GMDCSA24/runs/train-preview-2 --fold 1 --partition train --limit 8
+.venv/bin/python -m pilot.cli contact-sheet --run data/GMDCSA24/runs/train-preview-2 \
   --out reports/train-inputs-2.png
 ```
 
@@ -122,7 +123,7 @@ failures in the denominator. Freeze all folds before inspecting outer-test metri
 Prepared but unrun inputs can be summarized explicitly:
 
 ```bash
-.venv/bin/python -m pilot.cli evaluate --selected data/runs/train-preview/selected.jsonl \
+.venv/bin/python -m pilot.cli evaluate --selected data/GMDCSA24/runs/train-preview/selected.jsonl \
   --out reports/not-run-summary-2
 ```
 
@@ -152,9 +153,9 @@ hospital-dataset evaluation and Gaussian avatars are subsequent experiments.
 | `pilot/` | Inspection, splits, frames, validation, inference bridge, evaluation CLI |
 | `tests/` | Failure checks and synthetic-video end-to-end test |
 | `scripts/` | GPU installer preparation and mesh-export integration |
-| `data/manifests`, `data/splits` | Versioned source metadata and fold assignments |
-| `data/frames` | Images, decode validation and frame manifests (large; Git ignored) |
-| `data/runs` | Isolated inference input/output folders (Git ignored) |
+| `data/GMDCSA24/manifests`, `data/GMDCSA24/splits` | Versioned source metadata and fold assignments |
+| `data/GMDCSA24/frames` | Images, decode validation and frame manifests (large; Git ignored) |
+| `data/GMDCSA24/runs` | Isolated inference input/output folders (Git ignored) |
 | `reports/` | Observed status, test output, audits and input contact sheet |
 | `docs/` | Research, protocol, sources, setup and licenses |
 

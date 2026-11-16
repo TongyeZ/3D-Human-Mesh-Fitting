@@ -54,13 +54,13 @@ upstream embeds absolute paths in preprocessing NPZs. Keep portable source manif
 and images; regenerate all upstream-derived NPZs after moving the run.
 
 ```bash
-python -m pilot.cli prepare --frames data/frames/v1/frames.jsonl \
-  --splits data/splits/v1/splits.jsonl --repo external/anny-fit \
-  --out data/runs/gpu-smoke --fold 1 --partition train --limit 1
-python -m pilot.cli fit --run data/runs/gpu-smoke \
+python -m pilot.cli prepare --frames data/GMDCSA24/frames/v1/frames.jsonl \
+  --splits data/GMDCSA24/splits/v1/splits.jsonl --repo external/anny-fit \
+  --out data/GMDCSA24/runs/gpu-smoke --fold 1 --partition train --limit 1
+python -m pilot.cli fit --run data/GMDCSA24/runs/gpu-smoke \
   --repo external/anny-fit --accept-noncommercial
-python -m pilot.cli evaluate --selected data/runs/gpu-smoke/selected.jsonl \
-  --results data/runs/gpu-smoke/results.jsonl --out reports/gpu-smoke
+python -m pilot.cli evaluate --selected data/GMDCSA24/runs/gpu-smoke/selected.jsonl \
+  --results data/GMDCSA24/runs/gpu-smoke/results.jsonl --out reports/gpu-smoke
 ```
 
 `fit` runs official preprocessing, then the official fitter via a subclass that
