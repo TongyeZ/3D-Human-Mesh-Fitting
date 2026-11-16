@@ -7,9 +7,14 @@ Research preparation for Anny, FLEX and FLAME. The implemented pilot prepares GM
 - [Dataset registry](preparation/DATASET_REGISTRY.csv)
 - [Readiness audit and download checklist](preparation/READINESS_AUDIT.md)
 - [GPU setup](docs/GPU_SETUP.md)
+- [Model setup guides](docs/models/README.md) — separate setup and code locations for Anny, FLEX and FLAME/DECA
 - [Current pilot status](reports/STATUS.md)
 
 Videos, extracted images, model weights and third-party repositories must be obtained separately. Paths such as `DATASET_ROOT`, `PROJECT_ROOT` and `PREPARATION_ROOT` in archived audit records are portable placeholders, not configured filesystem locations. Set your own paths before executing commands. Downloaded external code remains governed by its upstream license; see [licensing notes](docs/LICENSING.md).
+
+## Model folders and setup
+
+Use [`docs/models/`](docs/models/README.md) to find the setup, code location, data inputs, and current readiness for each model. The actual third-party source checkouts are installed under `external/` and are excluded from Git; model setup instructions and pins are tracked here.
 
 The audit's `source/FLEX` and `source/DECA` references describe local-only source checkouts. To acquire the same revisions separately:
 
@@ -158,6 +163,9 @@ hospital-dataset evaluation and Gaussian avatars are subsequent experiments.
 | `data/GMDCSA24/runs` | Isolated inference input/output folders (Git ignored) |
 | `reports/` | Observed status, test output, audits and input contact sheet |
 | `docs/` | Research, protocol, sources, setup and licenses |
+| `docs/models/Anny/` | Anny body model, Multi-HMR predictor, Anny-Fit source and setup |
+| `docs/models/FLEX/` | FLEX source, environment, input data and setup |
+| `docs/models/FLAME/` | FLAME model assets and DECA code, setup and face data |
 
 The source dataset is never edited. Existing target files are checked before
 installation and preserved. No restricted model checkpoints are included. To move
