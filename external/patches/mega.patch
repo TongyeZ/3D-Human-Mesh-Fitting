@@ -1,0 +1,36 @@
+diff --git a/mega/model/backbone/hrnet.py b/mega/model/backbone/hrnet.py
+index e0a8e45..fd34896 100644
+--- a/mega/model/backbone/hrnet.py
++++ b/mega/model/backbone/hrnet.py
+@@ -601,3 +601,3 @@ class PoseHighResolutionNet(nn.Module):
+         if os.path.isfile(pretrained):
+-            pretrained_state_dict = torch.load(pretrained)
++            pretrained_state_dict = torch.load(pretrained, map_location='cpu')
+             print("=> loading pretrained model {}".format(pretrained))
+diff --git a/mega/model/cvqmae/masked_autoencoder.py b/mega/model/cvqmae/masked_autoencoder.py
+index 21be883..d669c05 100644
+--- a/mega/model/cvqmae/masked_autoencoder.py
++++ b/mega/model/cvqmae/masked_autoencoder.py
+@@ -380,3 +380,3 @@ class CVQMAE(torch.nn.Module):
+     def load(self, path_model: str):
+-        checkpoint = torch.load(path_model)
++        checkpoint = torch.load(path_model, map_location='cpu')
+         state_dict = checkpoint["model"]
+diff --git a/mega/utils/demo_renderer.py b/mega/utils/demo_renderer.py
+index 840cc8e..eb29ccf 100644
+--- a/mega/utils/demo_renderer.py
++++ b/mega/utils/demo_renderer.py
+@@ -3,3 +3,3 @@
+ import os
+-os.environ["PYOPENGL_PLATFORM"] = "egl"
++os.environ.setdefault("PYOPENGL_PLATFORM", "egl")
+ import torch
+diff --git a/mega/utils/img_renderer.py b/mega/utils/img_renderer.py
+index a498317..e756a67 100644
+--- a/mega/utils/img_renderer.py
++++ b/mega/utils/img_renderer.py
+@@ -4,3 +4,3 @@ import os
+ 
+-os.environ["PYOPENGL_PLATFORM"] = "egl"
++os.environ.setdefault("PYOPENGL_PLATFORM", "egl")
+ import numpy as np

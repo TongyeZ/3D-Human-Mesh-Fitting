@@ -1,0 +1,10 @@
+{
+  "split_source": null,
+  "media_root": "../../mesh_fitting_dataset",
+  "split_policy": "use_existing_data_split_assignments",
+  "split_status": "awaiting_actual_data_split_path",
+  "datasets": ["OMNIFALL", "GMDCSA24", "UBFC_FallDataset", "EDF"],
+  "training": {"model": "ADHMR", "method": "DPO", "input_split": "train", "checkpoint_selection_split": "val", "adapter_status": "requires reviewed preference annotations and custom dataset adapter"},
+  "testing": {"split": "test", "hypotheses": 10, "selection": "max ScoreNet score on original candidates", "never_select_using_test_ground_truth": true},
+  "reporting": {"group_by": ["dataset_id", "activity", "occlusion"], "unknown_labels": "retain", "mesh_accuracy_requires": "independent 3D ground truth with matching joint/vertex conventions"}
+}

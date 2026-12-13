@@ -1,8 +1,0 @@
-{
-  "clips": 160,
-  "exact_checks": "passed",
-  "frames": 1365,
-  "limitation": "Heuristic screening cannot certify absence of re-encoded/visually altered duplicates.",
-  "near_duplicate_candidates": 867,
-  "near_duplicate_review": "required"
-}

@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-06",
+  "scope": "synthetic fixtures only",
+  "checks_passed": [
+    "preserve train/test assignments",
+    "reject cross-split subject overlap before output",
+    "retain frame mapping",
+    "exclude artificial pooled-candidate scores",
+    "count successful frames",
+    "include missing predictions in denominator"
+  ],
+  "real_dataset_split_connected": false,
+  "gpu_model_executed": false,
+  "custom_dpo_training_adapter_implemented": false
+}

@@ -1,0 +1,10 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index f48e942..7cb8fc8 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -849,3 +849,4 @@ include_directories(
+   ${GLOG_INCLUDE_DIR}
+-  ${OpenCV_INCLUDE_DIRS})
++  ${OpenCV_INCLUDE_DIRS}
++  "${CMAKE_OSX_SYSROOT}/System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/Headers")
+ 

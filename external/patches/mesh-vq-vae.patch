@@ -1,0 +1,76 @@
+--- a/mesh_vq_vae/model/mesh_vq_vae.py
++++ b/mesh_vq_vae/model/mesh_vq_vae.py
+@@ -92,3 +92,3 @@
+         """
+-        checkpoint = torch.load(path_model)
++        checkpoint = torch.load(path_model, map_location='cpu')
+         self.load_state_dict(checkpoint["model"], strict=False)
+--- a/mesh_vq_vae/model/graphAE.py
++++ b/mesh_vq_vae/model/graphAE.py
+@@ -22,2 +22,3 @@
+         self.test_mode = test_mode
++        self.device = torch.device(config_model.get("device", "cuda" if torch.cuda.is_available() else "cpu"))
+ 
+@@ -48,6 +49,6 @@
+             self.neighbor_id_lstlst
+-        ).cuda()  # point_num*max_neighbor_num
++        ).to(self.device)  # point_num*max_neighbor_num
+         self.initial_neighbor_num_lst = torch.FloatTensor(
+             self.neighbor_num_lst
+-        ).cuda()  # point_num
++        ).to(self.device)  # point_num
+ 
+@@ -94,3 +95,3 @@
+                 connection_info[:, 0].astype(float)
+-            ).cuda()  # out_point_num*1
++            ).to(self.device)  # out_point_num*1
+             neighbor_id_dist_lstlst = connection_info[
+@@ -103,3 +104,3 @@
+             ]  # out_point_num*max_neighbor_num
+-            neighbor_id_lstlst = torch.LongTensor(neighbor_id_lstlst).cuda()
++            neighbor_id_lstlst = torch.LongTensor(neighbor_id_lstlst).to(self.device)
+             max_neighbor_num = neighbor_id_lstlst.shape[1]
+@@ -111,3 +112,3 @@
+ 
+-            pc_mask = torch.ones(in_point_num + 1).cuda()
++            pc_mask = torch.ones(in_point_num + 1).to(self.device)
+             pc_mask[in_point_num] = 0
+@@ -119,3 +120,3 @@
+                 (batch, out_point_num, out_channel)
+-            ).cuda()
++            ).to(self.device)
+ 
+@@ -127,5 +128,5 @@
+             if residual_rate < 1:
+-                weights = torch.randn(weight_num, out_channel * in_channel).cuda()
+-
+-                weights = nn.Parameter(weights).cuda()
++                weights = torch.randn(weight_num, out_channel * in_channel).to(self.device)
++
++                weights = nn.Parameter(weights).to(self.device)
+ 
+@@ -133,3 +134,3 @@
+ 
+-                bias = nn.Parameter(torch.zeros(out_channel).cuda())
++                bias = nn.Parameter(torch.zeros(out_channel).to(self.device))
+                 self.register_parameter("bias" + str(l), bias)
+@@ -140,3 +141,3 @@
+ 
+-                w_weights = nn.Parameter(w_weights.cuda())
++                w_weights = nn.Parameter(w_weights.to(self.device))
+                 self.register_parameter("w_weights" + str(l), w_weights)
+@@ -160,3 +161,3 @@
+                             / (avg_neighbor_num)
+-                        ).cuda()
++                        ).to(self.device)
+                     )
+@@ -168,3 +169,3 @@
+                     weight_res = weight_res / out_channel
+-                    weight_res = nn.Parameter(weight_res.cuda())
++                    weight_res = nn.Parameter(weight_res.to(self.device))
+                     self.register_parameter("weight_res" + str(l), weight_res)
+@@ -385,3 +386,3 @@
+         in_pc_pad = torch.cat(
+-            (in_pc, torch.zeros(batch, 1, in_channel).cuda()), 1
++            (in_pc, torch.zeros(batch, 1, in_channel).to(self.device)), 1
+         )  # batch*(in_pn+1)*in_channel

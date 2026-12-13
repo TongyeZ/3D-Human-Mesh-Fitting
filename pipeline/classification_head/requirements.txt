@@ -1,0 +1,3 @@
+# Classification of already-fitted meshes. Raw media uses the existing fitter environments.
+numpy>=1.24
+torch>=2.4

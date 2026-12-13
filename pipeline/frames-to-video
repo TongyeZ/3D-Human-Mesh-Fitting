@@ -1,0 +1,38 @@
+#!/bin/sh
+set -eu
+SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+
+if [ -n "${BLENDER_BIN:-}" ]; then
+  :
+elif command -v blender >/dev/null 2>&1; then
+  BLENDER_BIN=$(command -v blender)
+elif [ -x "/Applications/Blender.app/Contents/MacOS/Blender" ]; then
+  BLENDER_BIN="/Applications/Blender.app/Contents/MacOS/Blender"
+else
+  printf '%s\n' 'Blender executable not found. Install Blender, add it to PATH, or set BLENDER_BIN to its executable.' >&2
+  exit 127
+fi
+if [ ! -x "$BLENDER_BIN" ]; then
+  printf 'BLENDER_BIN is not executable: %s\n' "$BLENDER_BIN" >&2
+  exit 127
+fi
+
+if [ -n "${PYTHON_BIN:-}" ]; then
+  :
+elif command -v python >/dev/null 2>&1; then
+  PYTHON_BIN=$(command -v python)
+elif command -v python3 >/dev/null 2>&1; then
+  PYTHON_BIN=$(command -v python3)
+else
+  printf '%s\n' 'Python was not found. Activate the MEGA environment or set PYTHON_BIN.' >&2
+  exit 127
+fi
+if ! "$PYTHON_BIN" -c 'import cv2' >/dev/null 2>&1; then
+  printf '%s\n' 'OpenCV (cv2) is required for MP4 encoding. Activate the MEGA environment or set PYTHON_BIN to a Python with OpenCV.' >&2
+  exit 1
+fi
+
+RENDER_DIR=$(mktemp -d "${TMPDIR:-/tmp}/frames-to-video.XXXXXX")
+trap 'rm -rf "$RENDER_DIR"' EXIT HUP INT TERM
+FRAMES_TO_VIDEO_RENDER_DIR="$RENDER_DIR" "$BLENDER_BIN" -b --python "$SCRIPT_DIR/frames_to_video.py" -- "$@"
+"$PYTHON_BIN" "$SCRIPT_DIR/encode_rendered_frames.py" --frames "$RENDER_DIR" "$@"

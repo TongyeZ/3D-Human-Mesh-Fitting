@@ -1,0 +1,15 @@
+[submodule "external/mega/MEGA"]
+	path = external/mega/MEGA
+	url = https://github.com/g-fiche/MEGA.git
+[submodule "external/mega/Mesh-VQ-VAE"]
+	path = external/mega/Mesh-VQ-VAE
+	url = https://github.com/g-fiche/Mesh-VQ-VAE.git
+[submodule "external/mega/MeshConvolution"]
+	path = external/mega/MeshConvolution
+	url = https://github.com/papagina/MeshConvolution.git
+[submodule "external/smpl/openpose"]
+	path = external/smpl/openpose
+	url = https://github.com/CMU-Perceptual-Computing-Lab/openpose.git
+[submodule "external/smpl/smplify-x"]
+	path = external/smpl/smplify-x
+	url = https://github.com/vchoutas/smplify-x.git
